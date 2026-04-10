@@ -1,0 +1,21 @@
+models:
+ - name : customers_stg
+   columns : 
+      - name : Email
+        tests :
+ 
+           - string_not_empty
+
+ - name : orderitems_stg
+   columns : 
+      - name : OrderID
+        tests :
+           - relationships :
+              to : ref('orders_stg')
+              field : orderID 
+ - name : orders_stg
+   columns : 
+      - name : OrderID
+        tests :
+           - unique 
+           - not_null
